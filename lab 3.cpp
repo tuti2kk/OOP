@@ -35,6 +35,11 @@ public:
     Weapon(const std::string& n, int d, float w)
         : name(n), damage(d), weight(w) {}
 
+    // Геттер для имени
+    std::string getName() const {
+        return name;
+    }
+
     // Перегрузка оператора +
     Weapon operator+(const Weapon& other) const {
         std::string newName = name + " + " + other.name;
@@ -82,15 +87,15 @@ int main() {
 
     // Сравнение оружия
     if (sword > bow) {
-        std::cout << sword.name << " is stronger than " << bow.name << std::endl;
+        std::cout << sword.getName() << " is stronger than " << bow.getName() << std::endl;
     } else {
-        std::cout << bow.name << " is stronger than " << sword.name << std::endl;
+        std::cout << bow.getName() << " is stronger than " << sword.getName() << std::endl;
     }
 
     if (axe > sword) {
-        std::cout << axe.name << " is stronger than " << sword.name << std::endl;
+        std::cout << axe.getName() << " is stronger than " << sword.getName() << std::endl;
     } else {
-        std::cout << sword.name << " is stronger than " << axe.name << std::endl;
+        std::cout << sword.getName() << " is stronger than " << axe.getName() << std::endl;
     }
 
     return 0;
