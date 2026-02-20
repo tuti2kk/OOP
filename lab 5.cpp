@@ -1,109 +1,61 @@
 #include <iostream>
-#include <string>
-#include <memory>
 #include <vector>
-#include <deque>
-using namespace std;
-
-class Entity {
-protected:
-    string name;
-    int health;
-public:
-    Entity(const string& n, int h) : name(n), health(h) {}
-    virtual void displayInfo() const {
-        cout << "Name: " << name << ", HP: " << health << endl;
-    }
-    virtual ~Entity() = default; 
-};
-
-class Player : public Entity {
-    int experience;
-public:
-    Player(const string& n, int h, int exp) : Entity(n, h), experience(exp) {}
-    void displayInfo() const override {
-        Entity::displayInfo();
-        cout << "Experience: " << experience << endl;
-    }
-};
-
-class Enemy : public Entity {
-    string type;
-public:
-    Enemy(const string& n, int h, const string& t) : Entity(n, h), type(t) {}
-    void displayInfo() const override {
-        Entity::displayInfo();
-        cout << "Type: " << type << endl;
-    }
-};
-
-class Boss : public Enemy {
-    string specialAbility;
-public:
-    Boss(const string& n, int h, const string& t, const string& a)
-        : Enemy(n, h, t), specialAbility(a) {
-    }
-    void displayInfo() const override {
-        Enemy::displayInfo();
-        cout << "Special Ability: " << specialAbility << endl;
-    }
-};
+#include <string>
 
 template <typename T>
-class GameManager {
-    vector<shared_ptr<T>> entities; 
-public:
-    void addEntity(shared_ptr<T> entity) {
-        entities.push_back(entity);
-    }
-    void displayAll() const {
-        for (const auto& entity : entities) {
-            entity->displayInfo(); 
-        }
-    }
-};
+class Queue
+{
+private:
+    std::vector<T> items;
 
-template <typename T>
-class Queue {
-    deque<T> elements;
 public:
-    void push(const T& item) {
-        elements.push_back(item);
-        cout << "Ýëåìåíò äîáàâëåí: " << item << endl;
+    void push(const T& item)
+    {
+        items.push_back(item);
     }
-    void pop() {
-        if (elements.empty()) {
-            cout << "Î÷åðåäü ïóñòà!" << endl;
+
+    void pop()
+    {
+        if (!items.empty()) {
+            items.erase(items.begin());
         }
         else {
-            cout << "Óäàëåí ýëåìåíò: " << elements.front() << endl;
-            elements.pop_front();
+            std::cout << "Queue is empty. Nothing to pop.\n";
         }
     }
-    bool empty() const { return elements.empty(); }
+
+    void displayInfo() const
+    {
+        for (const auto& item : items)
+        {
+            std::cout << item << " ";
+        }
+        std::cout << std::endl;
+    }
 };
 
-int main(){
-    setlocale(LC_ALL, "RU");
-    GameManager<Entity> manager;
-    manager.addEntity(make_shared<Player>("Hero", 100, 0));
-    manager.addEntity(make_shared<Enemy>("Goblin", 50, "Goblin"));
-    manager.addEntity(make_shared<Boss>("Dragon", 200, "Dragon", "Fire Breath"));
-    manager.displayAll();
+int main()
+{
+    std::cout << "Queue with strings:\n";
+    Queue<std::string> stringQueue;
+    stringQueue.push("Sword");
+    stringQueue.push("Sheld");
+    stringQueue.push("Bow");
+    std::cout << "Initial queue: ";
+    stringQueue.displayInfo();
+    stringQueue.pop();
+    std::cout << "After popped the first elemtn: ";
+    stringQueue.displayInfo();
 
+    std::cout << "Queue with integers:\n";
     Queue<int> intQueue;
-    intQueue.push(321);
-    intQueue.push(123);
+    intQueue.push(25);
+    intQueue.push(50);
+    intQueue.push(100);
+    std::cout << "Initial queue: ";
+    intQueue.displayInfo();
     intQueue.pop();
-    intQueue.pop();
-    intQueue.pop();
-
-    Queue<string> strQueue;
-    strQueue.push("One");
-    strQueue.push("Two");
-    strQueue.pop();
-    strQueue.pop();
-    strQueue.pop();
-
+    std::cout << "After popped the first elemtn: ";
+    intQueue.displayInfo();
     return 0;
 }
